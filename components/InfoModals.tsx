@@ -41,21 +41,21 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, type }) =
                 <Mail className="w-5 h-5 text-gray-400 mt-1" />
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-1">Email</h4>
-                  <p className="text-sm text-gray-600">support@threadhaus.com</p>
+                  <p className="text-sm text-gray-600">support@happyhoursdeals.store</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <Phone className="w-5 h-5 text-gray-400 mt-1" />
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-1">Phone</h4>
-                  <p className="text-sm text-gray-600">+1 (800) THREAD-1</p>
+                  <p className="text-sm text-gray-600">+191 7976388723</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <MapPin className="w-5 h-5 text-gray-400 mt-1" />
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-1">Studio</h4>
-                  <p className="text-sm text-gray-600">South Congress, Austin, TX</p>
+                  <p className="text-sm text-gray-600">Jaipur,Rajasthan 302017, India</p>
                 </div>
               </div>
             </div>

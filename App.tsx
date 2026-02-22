@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductCard from './components/ProductCard';
@@ -9,10 +9,16 @@ import ProductDetailsModal from './components/ProductDetailsModal';
 import { InfoModal } from './components/InfoModals';
 import MonthlyDealSection from './components/MonthlyDealSection';
 import ProfileModal from './components/ProfileModal';
+import LegalDocumentPage from './components/LegalDocumentPage';
 import { PRODUCTS } from './constants';
 import { CartItem, Category, MonthlyDeal, Product, SubscriptionPlan, UserProfile } from './types';
 
 const App: React.FC = () => {
+  const [route, setRoute] = useState<'home' | 'privacy-policy' | 'terms-of-service'>(() => {
+    if (typeof window === 'undefined') return 'home';
+    const hash = window.location.hash.replace('#', '');
+    return hash === 'privacy-policy' || hash === 'terms-of-service' ? hash : 'home';
+  });
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isStylistOpen, setIsStylistOpen] = useState(false);
@@ -102,6 +108,131 @@ const App: React.FC = () => {
     const shop = document.getElementById('shop-section');
     shop?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      setRoute(hash === 'privacy-policy' || hash === 'terms-of-service' ? hash : 'home');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const openLegalPage = (target: 'privacy-policy' | 'terms-of-service') => {
+    window.location.hash = target;
+  };
+
+  const returnHome = () => {
+    history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    setRoute('home');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const privacyPolicySections = useMemo(
+    () => [
+      {
+        heading: 'Information We Collect',
+        content: [
+          'We collect personal information you provide at checkout, account creation, or support contact, such as your name, email address, shipping address, and payment-related details.',
+          'We also collect basic usage data, including device type, browser details, and interaction patterns, to improve site performance and shopping experience.'
+        ]
+      },
+      {
+        heading: 'How We Use Information',
+        content: [
+          'Your information is used to process orders, deliver products, manage subscriptions, provide customer support, and send important service communications.',
+          'When you opt in, we may send promotional updates about new collections and offers. You can unsubscribe at any time.'
+        ]
+      },
+      {
+        heading: 'Sharing and Disclosure',
+        content: [
+          'We share information only with trusted service providers required to operate our business, such as payment processors, shipping partners, and analytics providers.',
+          'We do not sell your personal information. We may disclose information if required by law or to protect the rights, safety, and operations of ThreadHaus and our customers.'
+        ]
+      },
+      {
+        heading: 'Data Retention and Security',
+        content: [
+          'We retain personal information only as long as necessary for business, legal, and tax obligations. Data is then deleted or anonymized where practical.',
+          'We apply reasonable administrative, technical, and physical safeguards, but no online system can be guaranteed fully secure.'
+        ]
+      },
+      {
+        heading: 'Your Rights and Choices',
+        content: [
+          'You may request access, correction, or deletion of your personal information by contacting support. We may verify identity before fulfilling requests.',
+          'Depending on your location, you may have additional legal privacy rights. We will respond to valid requests within applicable timelines.'
+        ]
+      }
+    ],
+    []
+  );
+
+  const termsOfServiceSections = useMemo(
+    () => [
+      {
+        heading: 'Use of Our Services',
+        content: [
+          'By using ThreadHaus, you agree to use the website for lawful purposes only and to provide accurate information for purchases, account details, and subscription management.',
+          'We may modify or discontinue features at any time to maintain quality, security, or legal compliance.'
+        ]
+      },
+      {
+        heading: 'Orders, Pricing, and Payments',
+        content: [
+          'All prices and product availability are subject to change. We reserve the right to limit or cancel orders in cases of errors, suspected fraud, or inventory constraints.',
+          'Payment must be authorized before shipment. You are responsible for applicable taxes, duties, and any fees charged by your payment provider.'
+        ]
+      },
+      {
+        heading: 'Subscriptions',
+        content: [
+          'Subscription products renew according to the selected plan unless canceled before the next billing cycle.',
+          'By enrolling, you authorize recurring charges for the chosen plan. Cancellation terms, refund eligibility, and shipment policies are governed by the subscription details shown at purchase.'
+        ]
+      },
+      {
+        heading: 'Intellectual Property',
+        content: [
+          'All content on this site, including branding, logos, imagery, designs, and written materials, is owned by or licensed to ThreadHaus and is protected by applicable intellectual property laws.',
+          'You may not copy, distribute, or commercially use site content without prior written permission.'
+        ]
+      },
+      {
+        heading: 'Limitation of Liability',
+        content: [
+          'To the maximum extent permitted by law, ThreadHaus is not liable for indirect, incidental, special, or consequential damages arising from use of the website, products, or services.',
+          'Our total liability for any claim is limited to the amount paid for the specific product or service giving rise to the claim.'
+        ]
+      }
+    ],
+    []
+  );
+
+  if (route === 'privacy-policy') {
+    return (
+      <LegalDocumentPage
+        title="Privacy Policy"
+        effectiveDate="February 22, 2026"
+        sections={privacyPolicySections}
+        onBackToHome={returnHome}
+      />
+    );
+  }
+
+  if (route === 'terms-of-service') {
+    return (
+      <LegalDocumentPage
+        title="Terms of Service"
+        effectiveDate="February 22, 2026"
+        sections={termsOfServiceSections}
+        onBackToHome={returnHome}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f6f3ee] text-gray-900 selection:bg-orange-700 selection:text-white">
@@ -212,8 +343,8 @@ const App: React.FC = () => {
           <div className="pt-8 border-t border-white/20 text-[10px] text-gray-300 uppercase tracking-widest flex flex-col sm:flex-row justify-between items-center gap-4">
             <p>© 2026 THREADHAUS. ALL RIGHTS RESERVED.</p>
             <div className="flex gap-6">
-              <button className="hover:text-white transition">Privacy Policy</button>
-              <button className="hover:text-white transition">Terms of Service</button>
+              <button onClick={() => openLegalPage('privacy-policy')} className="hover:text-white transition">Privacy Policy</button>
+              <button onClick={() => openLegalPage('terms-of-service')} className="hover:text-white transition">Terms of Service</button>
             </div>
           </div>
         </div>
