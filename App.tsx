@@ -14,10 +14,17 @@ import { PRODUCTS } from './constants';
 import { CartItem, Category, MonthlyDeal, Product, SubscriptionPlan, UserProfile } from './types';
 
 const App: React.FC = () => {
-  const [route, setRoute] = useState<'home' | 'privacy-policy' | 'terms-of-service'>(() => {
+  const [route, setRoute] = useState<
+    'home' | 'privacy-policy' | 'terms-of-service' | 'shipping-delivery-policy' | 'return-policy'
+  >(() => {
     if (typeof window === 'undefined') return 'home';
     const hash = window.location.hash.replace('#', '');
-    return hash === 'privacy-policy' || hash === 'terms-of-service' ? hash : 'home';
+    return hash === 'privacy-policy' ||
+      hash === 'terms-of-service' ||
+      hash === 'shipping-delivery-policy' ||
+      hash === 'return-policy'
+      ? hash
+      : 'home';
   });
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -112,7 +119,14 @@ const App: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      setRoute(hash === 'privacy-policy' || hash === 'terms-of-service' ? hash : 'home');
+      setRoute(
+        hash === 'privacy-policy' ||
+          hash === 'terms-of-service' ||
+          hash === 'shipping-delivery-policy' ||
+          hash === 'return-policy'
+          ? hash
+          : 'home'
+      );
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
@@ -120,7 +134,9 @@ const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const openLegalPage = (target: 'privacy-policy' | 'terms-of-service') => {
+  const openLegalPage = (
+    target: 'privacy-policy' | 'terms-of-service' | 'shipping-delivery-policy' | 'return-policy'
+  ) => {
     window.location.hash = target;
   };
 
@@ -212,6 +228,74 @@ const App: React.FC = () => {
     []
   );
 
+  const shippingDeliverySections = useMemo(
+    () => [
+      {
+        heading: 'Processing and Dispatch',
+        content: [
+          'Orders are typically processed within 1-2 business days after payment confirmation. Orders placed on weekends or holidays are processed on the next business day.',
+          'You will receive a shipping confirmation email with tracking details once your order is dispatched.'
+        ]
+      },
+      {
+        heading: 'Delivery Timelines',
+        content: [
+          'Standard delivery within the U.S. usually takes 3-7 business days after dispatch, depending on destination and carrier performance.',
+          'Subscription shipments follow the schedule shown at checkout. Delivery dates are estimates and may vary during peak seasons or due to weather events.'
+        ]
+      },
+      {
+        heading: 'Shipping Charges',
+        content: [
+          'Shipping fees, if applicable, are shown at checkout before payment. Promotional free-shipping offers apply only to eligible orders and regions.',
+          'Additional duties, taxes, or customs charges for international orders are the responsibility of the customer unless otherwise stated at checkout.'
+        ]
+      },
+      {
+        heading: 'Delivery Issues',
+        content: [
+          'If tracking shows delivered but you have not received the package, contact support within 7 days so we can assist with a carrier claim.',
+          'Please ensure shipping details are accurate before placing an order. We are not responsible for delays or losses caused by incorrect address information.'
+        ]
+      }
+    ],
+    []
+  );
+
+  const returnPolicySections = useMemo(
+    () => [
+      {
+        heading: 'Return Window',
+        content: [
+          'Returns are accepted within 30 days of delivery for unused items in original condition with tags and original packaging.',
+          'Final sale items, gift cards, and customized products are non-returnable unless defective.'
+        ]
+      },
+      {
+        heading: 'Return Process',
+        content: [
+          'To start a return, contact support with your order number and item details. Approved returns must be shipped using the instructions provided by our team.',
+          'Items sent back without prior return authorization may be refused.'
+        ]
+      },
+      {
+        heading: 'Refunds and Exchanges',
+        content: [
+          'After returned items are received and inspected, refunds are issued to the original payment method within 5-10 business days.',
+          'Exchange requests are handled based on available stock at the time your return is processed.'
+        ]
+      },
+      {
+        heading: 'Damaged or Incorrect Items',
+        content: [
+          'If you receive a damaged, defective, or incorrect item, contact us within 7 days of delivery with clear photos and your order number.',
+          'Once verified, we will arrange a replacement, exchange, or full refund at no additional cost.'
+        ]
+      }
+    ],
+    []
+  );
+
   if (route === 'privacy-policy') {
     return (
       <LegalDocumentPage
@@ -229,6 +313,28 @@ const App: React.FC = () => {
         title="Terms of Service"
         effectiveDate="February 22, 2026"
         sections={termsOfServiceSections}
+        onBackToHome={returnHome}
+      />
+    );
+  }
+
+  if (route === 'shipping-delivery-policy') {
+    return (
+      <LegalDocumentPage
+        title="Shipping & Delivery Policy"
+        effectiveDate="March 5, 2026"
+        sections={shippingDeliverySections}
+        onBackToHome={returnHome}
+      />
+    );
+  }
+
+  if (route === 'return-policy') {
+    return (
+      <LegalDocumentPage
+        title="Return Policy"
+        effectiveDate="March 5, 2026"
+        sections={returnPolicySections}
         onBackToHome={returnHome}
       />
     );
@@ -334,7 +440,8 @@ const App: React.FC = () => {
             <div>
               <h4 className="text-[11px] font-bold uppercase tracking-widest mb-6 text-gray-100">Support</h4>
               <ul className="space-y-4 text-xs text-gray-300 font-medium">
-                <li><button onClick={() => setModalType('contact')} className="hover:text-white transition">Shipping & Returns</button></li>
+                <li><button onClick={() => openLegalPage('shipping-delivery-policy')} className="hover:text-white transition">Shipping & Delivery Policy</button></li>
+                <li><button onClick={() => openLegalPage('return-policy')} className="hover:text-white transition">Return Policy</button></li>
                 <li><button onClick={() => setModalType('contact')} className="hover:text-white transition">Contact Us</button></li>
                 <li><button onClick={() => setModalType('contact')} className="hover:text-white transition">Subscription Help</button></li>
               </ul>
