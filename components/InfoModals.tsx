@@ -41,7 +41,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, type }) =
                 <Mail className="w-5 h-5 text-gray-400 mt-1" />
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-1">Email</h4>
-                  <p className="text-sm text-gray-600">support@happyhoursdeals.store</p>
+                  <p className="text-sm text-gray-600">support@happyhoursdeals.store , i.am.ask.arun@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -55,7 +55,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, type }) =
                 <MapPin className="w-5 h-5 text-gray-400 mt-1" />
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest mb-1">Studio</h4>
-                  <p className="text-sm text-gray-600">Jaipur,Rajasthan 302017, India</p>
+                  <p className="text-sm text-gray-600">C-37, Mahadev Nagar,Murlipuar Scheme, Vaidh Ji Ka Chourha, Jaipur, Rajasthan 302013, India</p>
                 </div>
               </div>
             </div>
